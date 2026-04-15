@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mountain Roasting Company — Felton, CA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Mountain Roasting Company",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "6263 Graham Hill Rd",
+      "addressLocality": "Felton",
+      "addressRegion": "CA",
+      "postalCode": "95018"
+    },
+    "telephone": "(831) 508-5002",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.5",
+      "reviewCount": "143"
+    },
+    "openingHours": [
+      "Mo-Fr 05:30-14:00",
+      "Sa-Su 05:30-15:00"
+    ]
+  }
+  </script>
+
+  <style>
+    /* ===== PALETTE — Deep Espresso + Copper + Warm White ===== */
+    :root {
+      --espresso:     #2b1a0e;
+      --espresso-mid: #4a2c1a;
+      --copper:       #b07040;
+      --copper-light: #d4965a;
+      --warm-white:   #faf7f2;
+      --off-white:    #f0e8dc;
+      --text-dark:    #1e1008;
+      --text-mid:     #6b4c30;
+      --muted:        #a08060;
+      --white:        #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--warm-white);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: 'Libre Baskerville', serif; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(27, 16, 8, 0.93);
+      backdrop-filter: blur(8px);
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-family: 'Libre Baskerville', serif;
+      color: var(--copper-light);
+      font-size: 1.1rem;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--off-white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--copper-light); }
+
+    /* ===== HERO ===== */
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('images/photo_4.jpg') center 30% / cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(27,16,8,0.88) 40%, rgba(27,16,8,0.2) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 4rem 3rem;
+      max-width: 620px;
+    }
+    .hero-eyebrow {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--warm-white);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--off-white);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    .hero-btn {
+      display: inline-block;
+      border: 2px solid var(--copper);
+      color: var(--copper-light);
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.25s, color 0.25s;
+    }
+    .hero-btn:hover {
+      background: var(--copper);
+      color: var(--espresso);
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .eyebrow {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--copper);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .section-h {
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      color: var(--espresso);
+      margin-bottom: 1.2rem;
+    }
+    .rule { width: 48px; height: 2px; background: var(--copper); margin-bottom: 2.5rem; }
+
+    /* ===== ABOUT ===== */
+    .about { background: var(--white); }
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-text p { color: var(--text-mid); margin-bottom: 1rem; font-size: 1rem; }
+    .about-img img {
+      width: 100%;
+      border-radius: 4px;
+      box-shadow: 10px 10px 0 var(--off-white), 11px 11px 0 var(--copper);
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .pillar {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: var(--warm-white);
+      border-radius: 4px;
+    }
+    .pillar-num {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--copper);
+    }
+    .pillar-lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ===== HOURS ===== */
+    .hours { background: var(--espresso); }
+    .hours .eyebrow { color: var(--copper-light); }
+    .hours .section-h { color: var(--warm-white); }
+    .hours .rule { background: var(--copper-light); }
+    .hours-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .hours-card {
+      background: var(--espresso-mid);
+      border-radius: 4px;
+      padding: 2.5rem;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    tr { border-bottom: 1px solid rgba(255,255,255,0.1); }
+    tr:last-child { border-bottom: none; }
+    td { padding: 0.7rem 0; font-size: 0.92rem; color: rgba(255,255,255,0.7); }
+    td:first-child { font-weight: 700; color: var(--copper-light); width: 45%; }
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(176,112,64,0.2);
+      border: 1px solid var(--copper);
+      color: var(--copper-light);
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 1.2rem;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--copper); animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hours-note h3 {
+      font-family: 'Libre Baskerville', serif;
+      color: var(--warm-white);
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .hours-note p { color: rgba(255,255,255,0.65); font-size: 0.95rem; margin-bottom: 0.8rem; }
+
+    /* ===== GALLERY ===== */
+    .gallery { background: var(--off-white); }
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+    .gal-item { overflow: hidden; }
+    .gal-item:nth-child(1) { grid-column: span 2; aspect-ratio: 16/7; }
+    .gal-item:not(:nth-child(1)) { aspect-ratio: 4/3; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+    .gal-item:hover img { transform: scale(1.06); }
+
+    /* ===== REVIEWS ===== */
+    .reviews { background: var(--white); }
+    .rev-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .rev-card {
+      background: var(--warm-white);
+      padding: 2rem;
+      border-radius: 4px;
+      border-left: 4px solid var(--copper);
+    }
+    .stars { color: var(--copper); font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .rev-text { font-size: 0.9rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1rem; }
+    .rev-author { font-weight: 700; color: var(--espresso); font-size: 0.88rem; }
+    .rev-time { font-size: 0.76rem; color: var(--muted); }
+
+    /* ===== CONTACT ===== */
+    .contact { background: var(--warm-white); }
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1rem;
+      color: var(--espresso);
+      margin-top: 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .contact-info h3:first-child { margin-top: 0; }
+    .contact-info p, .contact-info a { color: var(--text-mid); font-size: 0.95rem; text-decoration: none; }
+    .contact-info a:hover { color: var(--copper); text-decoration: underline; }
+    .map-box { border-radius: 4px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .map-box iframe { display: block; width: 100%; height: 340px; border: none; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--espresso);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 3rem 1.5rem;
+    }
+    .footer-brand {
+      font-family: 'Libre Baskerville', serif;
+      font-size: 1.5rem;
+      color: var(--copper-light);
+      margin-bottom: 0.5rem;
+    }
+    footer p { font-size: 0.85rem; }
+    .copy { margin-top: 1rem; font-size: 0.75rem; opacity: 0.4; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .about-wrap, .hours-inner, .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .gal-grid { grid-template-columns: 1fr 1fr; }
+      .gal-item:nth-child(1) { grid-column: span 2; }
+      .pillars { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero-content { padding: 3rem 1.5rem; }
+      .gal-grid { grid-template-columns: 1fr; }
+      .gal-item:nth-child(1) { grid-column: span 1; }
+      .pillars { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-brand">Mountain Roasting Co.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Felton, CA &bull; Fresh-Roasted Coffee &bull; Open 5:30 AM</div>
+      <h1>Mountain Roasting Company</h1>
+      <p>Artisan coffee crafted with passion — serving the Santa Cruz mountains since before sunrise</p>
+      <a href="#about" class="hero-btn">Explore the Roastery</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-wrap">
+        <div>
+          <p class="eyebrow">Our Craft</p>
+          <h2 class="section-h">Serious Coffee, Family Soul</h2>
+          <div class="rule"></div>
+          <p>Mountain Roasting Company is the Santa Cruz mountains' standout artisan coffee destination. Tucked off Graham Hill Road in Felton, this family-owned gem opens at 5:30 AM every single day — because great coffee waits for no one.</p>
+          <p>The menu goes well beyond your standard espresso. Think horchata lattes, white chocolate mochas, shepherd's pie, and fresh-baked sticky buns. The family who runs this place genuinely cares about every customer, and it shows in every cup.</p>
+
+          <div class="pillars">
+            <div class="pillar">
+              <div class="pillar-num">4.5</div>
+              <div class="pillar-lbl">★ Google</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">143</div>
+              <div class="pillar-lbl">Reviews</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-num">5:30</div>
+              <div class="pillar-lbl">Opens Daily</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-img">
+          <img src="images/photo_2.jpg" alt="Mountain Roasting Company interior" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours" id="hours">
+    <div class="container">
+      <p class="eyebrow">We're Up Early</p>
+      <h2 class="section-h">Hours of Operation</h2>
+      <div class="rule"></div>
+      <div class="hours-inner">
+        <div class="hours-card">
+          <table>
+            <tr><td>Monday</td><td>5:30 AM – 2:00 PM</td></tr>
+            <tr><td>Tuesday</td><td>5:30 AM – 2:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>5:30 AM – 2:00 PM</td></tr>
+            <tr><td>Thursday</td><td>5:30 AM – 2:00 PM</td></tr>
+            <tr><td>Friday</td><td>5:30 AM – 2:00 PM</td></tr>
+            <tr><td>Saturday</td><td>5:30 AM – 3:00 PM</td></tr>
+            <tr><td>Sunday</td><td>5:30 AM – 3:00 PM</td></tr>
+          </table>
+          <div class="open-pill"><span class="dot"></span> Open Now</div>
+        </div>
+        <div class="hours-note">
+          <h3>Early Bird Coffee</h3>
+          <p>At 5:30 AM, Mountain Roasting is one of the earliest coffee shops in the whole Santa Cruz mountains area — perfect for hikers, commuters, and anyone who refuses to face the day without a proper espresso.</p>
+          <p>Weekends stay open an hour later. Come in, grab a seat, and enjoy the cozy mountain atmosphere. Plenty of indoor seating available.</p>
+          <p>Phone: <a href="tel:+18315085002" style="color:var(--copper-light)">(831) 508-5002</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <p class="eyebrow">Inside the Roastery</p>
+      <h2 class="section-h">Photo Gallery</h2>
+      <div class="rule"></div>
+      <div class="gal-grid">
+        <div class="gal-item"><img src="images/photo_1.jpg" alt="Mountain Roasting Company coffee" /></div>
+        <div class="gal-item"><img src="images/photo_3.jpg" alt="Coffee drinks at Mountain Roasting" /></div>
+        <div class="gal-item"><img src="images/photo_5.jpg" alt="Food at Mountain Roasting" /></div>
+        <div class="gal-item"><img src="images/photo_4.jpg" alt="Mountain Roasting atmosphere" /></div>
+        <div class="gal-item"><img src="images/photo_2.jpg" alt="Espresso at Mountain Roasting" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <p class="eyebrow">Community Love</p>
+      <h2 class="section-h">Customer Reviews</h2>
+      <div class="rule"></div>
+      <div class="rev-grid">
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"My favorite coffee shop!! My husband and I come in several times a week. Not just for the coffee and food but the people! The family who owns the place are super kind, wholesome people. If you're looking for some good, strong coffee this is the place!"</p>
+          <div class="rev-author">Bailey</div>
+          <div class="rev-time">1 month ago</div>
+        </div>
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Excellent coffee shop and cafe. Excellent customer service, superb coffee, awesome ambiance and vibe. This coffee house is one of the best shops I've been to and I've been to a lot! Highly recommend — especially if you love great, fresh roasted coffee!"</p>
+          <div class="rev-author">Jeff Nadel</div>
+          <div class="rev-time">1 month ago</div>
+        </div>
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Everything I've ordered has been perfect. No complaints. I've had shepherd's pie, horchata latte, white chocolate mocha, tea, and more. Super friendly atmosphere with quick service and respectful staff."</p>
+          <div class="rev-author">Brett Rogers</div>
+          <div class="rev-time">3 months ago</div>
+        </div>
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">"Food is delicious. I tried the sticky bun — excellent! Excellent service with a smile. Lots of different coffee options. Plenty of indoor seating and open early. Great spot for coffee and a bite to eat."</p>
+          <div class="rev-author">TheBayArea.831</div>
+          <div class="rev-time">1 year ago</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="eyebrow">Find Us</p>
+      <h2 class="section-h">Visit the Shop</h2>
+      <div class="rule"></div>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h3>Address</h3>
+          <p>6263 Graham Hill Rd<br />Felton, CA 95018</p>
+          <h3>Phone</h3>
+          <p><a href="tel:+18315085002">(831) 508-5002</a></p>
+          <h3>Hours</h3>
+          <p>Mon–Fri: 5:30 AM – 2:00 PM<br />Sat–Sun: 5:30 AM – 3:00 PM</p>
+          <h3>About</h3>
+          <p>Family-owned and operated. Fresh-roasted coffee. Artisan food. Open every day at dawn.</p>
+        </div>
+        <div class="map-box">
+          <iframe
+            src="https://maps.google.com/maps?q=6263+Graham+Hill+Rd+Felton+CA+95018&output=embed&z=15"
+            allowfullscreen
+            loading="lazy"
+            title="Map to Mountain Roasting Company">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<!-- RESERVATION SECTION -->
+<section id="reserve" style="background:#f9f6f0;padding:4rem 2rem;text-align:center;">
+  <div style="max-width:700px;margin:0 auto;">
+    <p style="font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:#3e2723;font-weight:600;margin-bottom:.5rem;">RESERVATIONS</p>
+    <h2 style="font-size:2rem;color:#1a1a1a;margin-bottom:.5rem;">Reserve Your Table</h2>
+    <div style="width:50px;height:3px;background:#6d4c41;margin:.75rem auto 1.5rem;border-radius:2px;"></div>
+    <p style="color:#666;max-width:480px;margin:0 auto 2rem;line-height:1.7;">Book a table online &mdash; we&rsquo;ll confirm your reservation by phone.</p>
+    <button onclick="document.getElementById('apptModal').style.display='flex'" style="background:#6d4c41;color:white;border:none;padding:1rem 2.5rem;border-radius:50px;font-size:1.05rem;font-weight:600;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.18);">&#x1F37D; Reserve Now</button>
+  </div>
+</section>
+<!-- RESERVATION MODAL -->
+<div id="apptModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:16px;padding:2rem;max-width:480px;width:90%;position:relative;max-height:90vh;overflow-y:auto;">
+    <button onclick="document.getElementById('apptModal').style.display='none'" style="position:absolute;top:.8rem;right:1rem;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#999;">&times;</button>
+    <h3 style="font-size:1.4rem;margin-bottom:.25rem;color:#3e2723;">&#x1F37D; Reserve a Table</h3>
+    <p style="color:#888;font-size:.88rem;margin-bottom:1.2rem;">We&rsquo;ll confirm your reservation within a few hours.</p>
+    <form id="apptForm" style="display:flex;flex-direction:column;gap:.65rem;">
+      <input type="hidden" name="business" value="Mountain Roasting Co">
+      <input type="text" name="name" placeholder="Full name" required style="padding:.75rem;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <input type="tel" name="phone" placeholder="Phone number" required style="padding:.75rem;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <input type="email" name="email" placeholder="Email (optional)" style="padding:.75rem;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <select name="party_size" required style="padding:.75rem;border:1px solid #ddd;border-radius:8px;font-size:.95rem;background:white;color:#444;">
+        <option value="">Party size&hellip;</option>
+        <option value="1">1 person</option>
+        <option value="2">2 people</option>
+        <option value="3">3 people</option>
+        <option value="4">4 people</option>
+        <option value="5-6">5&ndash;6 people</option>
+        <option value="7-10">7&ndash;10 people</option>
+        <option value="10+">10+ (large party)</option>
+      </select>
+      <input type="date" name="date" required style="padding:.75rem;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <input type="text" name="time" placeholder="Preferred time (e.g. 7:00 PM)" style="padding:.75rem;border:1px solid #ddd;border-radius:8px;font-size:.95rem;">
+      <textarea name="notes" placeholder="Special requests, dietary needs, occasion&hellip;" rows="3" style="padding:.75rem;border:1px solid #ddd;border-radius:8px;font-size:.95rem;resize:vertical;"></textarea>
+      <button type="submit" id="apptBtn" style="background:#6d4c41;color:white;border:none;padding:.9rem;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;">Request Reservation</button>
+      <div id="apptStatus"></div>
+    </form>
+  </div>
+</div>
+<script>
+document.getElementById('apptModal').addEventListener('click',function(e){if(e.target===this)this.style.display='none';});
+var inp=document.querySelector('#apptForm input[type="date"]');
+if(inp) inp.min=new Date().toISOString().split('T')[0];
+</script>
+
+<footer>
+    <div class="footer-brand">Mountain Roasting Company</div>
+    <p>Fresh-roasted coffee in the heart of the Santa Cruz mountains &bull; Felton, CA</p>
+    <p class="copy">&copy; 2025 Mountain Roasting Company. All rights reserved.</p>
+  </footer>
+
+
+<script>
+(function(){
+  var ENDPOINT="https://script.google.com/macros/s/AKfycbwVi4zAxvgW8Ai238E0BhjjS5noqbpyZjYz07bdZlAXeMDOHlQyCth_ILk8M7y9FXLy/exec";
+  var form=document.getElementById('apptForm');
+  if(!form) return;
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var btn=document.getElementById('apptBtn');
+    var status=document.getElementById('apptStatus');
+    btn.disabled=true; btn.textContent='Sending…';
+    status.style.cssText='';
+    var payload={};
+    new FormData(this).forEach(function(v,k){ if(!k.startsWith('_')&&v) payload[k]=v; });
+    try{
+      var res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload)});
+      var json=await res.json();
+      if(json.status==='ok'){
+        status.style.cssText='display:block;background:#d4edda;color:#155724;padding:.8rem;border-radius:6px;margin-top:.8rem;font-size:.92rem;';
+        status.textContent='✓ Received! We\'ll confirm within a few hours.';
+        btn.textContent='Sent ✓';
+        form.reset();
+      }else throw new Error(json.message||'err');
+    }catch(err){
+      status.style.cssText='display:block;background:#f8d7da;color:#721c24;padding:.8rem;border-radius:6px;margin-top:.8rem;font-size:.92rem;';
+      status.textContent='Something went wrong — please call us directly.';
+      btn.disabled=false; btn.textContent='Try Again';
+    }
+  });
+})();
+</script>
+</body>
+</html>
